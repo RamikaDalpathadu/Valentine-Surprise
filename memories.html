@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Beautiful Memories 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        .memories-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .movie-frame {
+            position: relative;
+            width: 90vmin;
+            height: 90vmin;
+            max-width: 800px;
+            max-height: 800px;
+            border: 20px solid #222;
+            border-radius: 10px;
+            box-shadow: 
+                0 0 60px rgba(255, 77, 109, 0.5),
+                inset 0 0 40px rgba(0, 0, 0, 0.8),
+                0 20px 80px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+            background: black;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 
+                    0 0 60px rgba(255, 77, 109, 0.5),
+                    inset 0 0 40px rgba(0, 0, 0, 0.8),
+                    0 20px 80px rgba(0, 0, 0, 0.9);
+            }
+            50% {
+                box-shadow: 
+                    0 0 80px rgba(255, 77, 109, 0.7),
+                    inset 0 0 40px rgba(0, 0, 0, 0.8),
+                    0 20px 80px rgba(0, 0, 0, 0.9);
+            }
+        }
+
+        .film-strip-top {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 25px;
+            background: repeating-linear-gradient(
+                90deg,
+                #333 0px,
+                #333 40px,
+                #666 40px,
+                #666 50px
+            );
+            border-radius: 3px;
+            opacity: 0.8;
+        }
+
+        .film-strip-bottom {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 25px;
+            background: repeating-linear-gradient(
+                90deg,
+                #333 0px,
+                #333 40px,
+                #666 40px,
+                #666 50px
+            );
+            border-radius: 3px;
+            opacity: 0.8;
+        }
+
+        .slideshow {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: black;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kenBurns 6s ease-in-out forwards;
+        }
+
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1);
+                transform-origin: center center;
+            }
+            100% {
+                transform: scale(1.05);
+                transform-origin: center center;
+            }
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2rem;
+            z-index: 10;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: 2px solid #ff4d6d;
+            background: rgba(255, 77, 109, 0.2);
+            color: #ff4d6d;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(255, 77, 109, 0.4);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .title {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            text-align: center;
+            color: #ff4d6d;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            z-index: 5;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .counter {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #ff758f;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            z-index: 5;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .play-pause-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 77, 109, 0.2);
+            border: 2px solid #ff4d6d;
+            color: #ff4d6d;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 5;
+        }
+
+        .play-pause-btn:hover {
+            background: rgba(255, 77, 109, 0.4);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .movie-frame {
+                width: 95vw;
+                height: 95vw;
+                border: 15px solid #222;
+            }
+
+            .title {
+                font-size: 1.5rem;
+                top: 20px;
+            }
+
+            .counter {
+                top: 20px;
+                right: 20px;
+                font-size: 0.9rem;
+            }
+
+            .controls {
+                bottom: 30px;
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .play-pause-btn {
+                top: 20px;
+                left: 20px;
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingContainer"></div>
+
+    <div class="memories-container">
+        <div class="title">💕 Our Beautiful Memories 💕</div>
+        
+        <button class="play-pause-btn" onclick="toggleAutoPlay()">
+            <span id="playPauseText">⏸️ Pause</span>
+        </button>
+
+        <div class="counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">18</span>
+        </div>
+
+        <div class="movie-frame">
+            <div class="film-strip-top"></div>
+            <div class="slideshow" id="slideshow"></div>
+            <div class="film-strip-bottom"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="previousSlide()">← Previous</button>
+            <button class="btn" onclick="goToHome()">🏠 Home</button>
+            <button class="btn" onclick="nextSlide()">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        // Image paths from the images folder
+        const images = [
+            'images/1768459282178.jpeg',
+            'images/1768459282242.jpeg',
+            'images/1769304293370.jpg',
+            'images/1769304293460.jpeg',
+            'images/1769920757907.jpg',
+            'images/1770025387631.jpeg',
+            'images/1770025387654.jpg',
+            'images/1770364711356.jpg',
+            'images/1770364711416.jpg',
+            'images/1770686089061.jpeg',
+            'images/1770686089134.jpeg',
+            'images/1770686089168.jpg',
+            'images/WhatsApp Image 2026-02-14 at 05.52.56 (2).jpeg',
+            'images/WhatsApp Image 2026-02-14 at 05.52.56.jpeg',
+            'images/WhatsApp Image 2026-02-14 at 05.52.57 (1).jpeg',
+            'images/WhatsApp Image 2026-02-14 at 05.52.57.jpeg',
+            'images/WhatsApp Image 2026-02-14 at 05.52.58 (1).jpeg',
+            'images/WhatsApp Image 2026-02-14 at 05.52.58.jpeg'
+        ];
+
+        let currentSlide = 0;
+        let autoPlayInterval = null;
+        let isAutoPlaying = true;
+
+        // Create slides
+        function createSlides() {
+            const slideshow = document.getElementById('slideshow');
+            images.forEach((src, index) => {
+                const slide = document.createElement('div');
+                slide.classList.add('slide');
+                if (index === 0) slide.classList.add('active');
+                
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `Memory ${index + 1}`;
+                
+                slide.appendChild(img);
+                slideshow.appendChild(slide);
+            });
+
+            document.getElementById('totalSlides').textContent = images.length;
+            startAutoPlay();
+        }
+
+        // Show slide
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n >= slides.length) {
+                currentSlide = 0;
+            }
+            if (n < 0) {
+                currentSlide = slides.length - 1;
+            }
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+        }
+
+        // Next slide
+        function nextSlide() {
+            currentSlide++;
+            if (currentSlide >= images.length) {
+                currentSlide = 0;
+            }
+            showSlide(currentSlide);
+        }
+
+        // Previous slide
+        function previousSlide() {
+            currentSlide--;
+            if (currentSlide < 0) {
+                currentSlide = images.length - 1;
+            }
+            showSlide(currentSlide);
+        }
+
+        // Auto play
+        function startAutoPlay() {
+            if (isAutoPlaying) {
+                autoPlayInterval = setInterval(() => {
+                    nextSlide();
+                }, 4000);
+            }
+        }
+
+        // Toggle auto play
+        function toggleAutoPlay() {
+            isAutoPlaying = !isAutoPlaying;
+            const btn = document.getElementById('playPauseText');
+            
+            if (isAutoPlaying) {
+                btn.textContent = '⏸️ Pause';
+                startAutoPlay();
+            } else {
+                btn.textContent = '▶️ Play';
+                clearInterval(autoPlayInterval);
+            }
+        }
+
+        // Go back to surprise page
+        function goToHome() {
+            window.location.href = 'surprise.html';
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingContainer');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-float');
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 15 + 20) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+            if (e.key === ' ') {
+                e.preventDefault();
+                toggleAutoPlay();
+            }
+        });
+
+        // Initialize
+        window.addEventListener('load', function() {
+            createSlides();
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Surprise 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 50%, #ffb3ba 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background-attachment: fixed;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float-around 15s infinite;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 75, 110, 0.4);
+            text-align: center;
+            z-index: 10;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float-around {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0.6;
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.4;
+            }
+            50% {
+                transform: translateY(-200px) translateX(-50px);
+                opacity: 0.6;
+            }
+            75% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0.3;
+            }
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .subtitle {
+            color: #ff758f;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        p {
+            color: #590d22;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #ff758f 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.3);
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 75, 110, 0.5);
+            background: linear-gradient(135deg, #ff758f 0%, #ffb3ba 100%);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .heart-burst {
+            position: absolute;
+            font-size: 1.5rem;
+            pointer-events: none;
+        }
+
+        @keyframes burst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle-anim {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) translateY(-100px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingContainer"></div>
+
+    <div class="card">
+        <h1>💕 Valentine's Surprise 💕</h1>
+        <p class="subtitle">Button eka Click karannooooo!!!</p>
+        <p>Sudu nona wenuwenma hadapu meka balalawath mata kukku dennakooo🤭😏🌚</p>
+        <button class="btn" onclick="goToSurprise()">Open Your Surprise 💌</button>
+    </div>
+
+    <script>
+        // Create floating hearts in the background
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingContainer');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-float');
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Create heart burst effect on button click
+        function createHeartBurst(event) {
+            const rect = event.target.getBoundingClientRect();
+            const hearts = ['❤️', '💕', '💖', '💗', '💝'];
+            
+            for (let i = 0; i < 12; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-burst');
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = rect.left + rect.width / 2 + 'px';
+                heart.style.top = rect.top + 'px';
+                heart.style.setProperty('--tx', (Math.random() - 0.5) * 300 + 'px');
+                heart.style.setProperty('--ty', (Math.random() - 0.5) * 300 - 100 + 'px');
+                heart.style.animation = `burst 1.5s ease-out forwards`;
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        function goToSurprise() {
+            createHeartBurst(event);
+            setTimeout(() => {
+                window.location.href = 'surprise.html';
+            }, 800);
+        }
+
+        // Initialize floating hearts
+        createFloatingHearts();
+    </script>
+</body>
+</html>
